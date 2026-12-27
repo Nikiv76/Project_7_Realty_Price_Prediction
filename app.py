@@ -12,6 +12,9 @@ st.set_page_config(
 # Функция генерации доменных признаков 
 # (идентична функции при обучении пайплайна)
 def domain_features(df, zip_sqft_map, global_sqft_median, current_year=2022):
+    """Генерирует доменные признаки; идентично функции при обучении пайплайна.
+    Для land обнуляет жилые параметры и производные признаки.
+    """
     data = df.copy()
     is_land = data['propertyType_clean'] == 'land'
     
